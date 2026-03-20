@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlTi Tiedemann vs. Rockefeller Capital — A Clear Choice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent:        #00f0db;
+            --accent-hover:  #00d6c3;
+            --accent-light:  #E5F5F3;
+            --accent-soft:   rgba(218,241,238,0.5);
+            --text-primary:  #010203;
+            --text-secondary:#757575;
+            --text-soft:     #b3b3b3;
+            --bg-white:      #ffffff;
+            --bg-light:      #f2f2f2;
+            --bg-dark:       #010203;
+            --border:        #d9d9d9;
+            --border-light:  #e6e6e6;
+            --font-serif:    'Playfair Display', 'Times New Roman', serif;
+            --font-sans:     'Inter', Arial, sans-serif;
+            --ease:          cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            color: var(--text-primary);
+            background: var(--bg-white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* ─── NAV ─── */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1.5rem 2.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s var(--ease);
+        }
+        .nav.scrolled {
+            background: rgba(1,2,3,0.96);
+            border-bottom-color: rgba(255,255,255,0.08);
+            backdrop-filter: blur(16px);
+        }
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.2rem; color: #fff; letter-spacing: 0.02em;
+        }
+        .nav-logo span { color: var(--accent); }
+        .nav-badge {
+            font-size: 0.6875rem; font-weight: 600;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            background: var(--bg-dark);
+            min-height: 100vh;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 0 2.5rem 6rem;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 75% 25%, rgba(0,240,219,0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 20% 80%, rgba(0,240,219,0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .hero-eyebrow {
+            font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 1.75rem;
+        }
+        .hero-headline {
+            font-family: var(--font-serif);
+            font-size: clamp(3.5rem, 8.5vw, 8rem);
+            font-weight: 400; line-height: 1;
+            color: #fff; max-width: 860px; margin-bottom: 2.5rem;
+        }
+        .hero-headline em { font-style: italic; color: var(--accent); }
+        .hero-sub {
+            font-size: 1.125rem; font-weight: 300;
+            color: rgba(255,255,255,0.5);
+            max-width: 500px; line-height: 1.75; margin-bottom: 4rem;
+        }
+        .hero-vs {
+            position: absolute; right: 2.5rem; top: 50%; transform: translateY(-50%);
+            display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
+        }
+        .hero-vs-label {
+            font-family: var(--font-serif); font-size: 1.25rem;
+            font-weight: 400; color: rgba(255,255,255,0.25);
+            transition: color 0.4s var(--ease);
+        }
+        .hero-vs-label.active { color: #fff; }
+        .hero-vs-sep {
+            width: 1px; height: 2.5rem;
+            background: rgba(255,255,255,0.12); align-self: flex-end;
+        }
+        .hero-scroll {
+            display: flex; align-items: center; gap: 1rem;
+            font-size: 0.75rem; font-weight: 500;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+        }
+        .hero-scroll-line { width: 40px; height: 1px; background: rgba(255,255,255,0.2); }
+
+        /* ─── STATS STRIP ─── */
+        .stats {
+            background: var(--accent);
+            display: grid; grid-template-columns: repeat(4,1fr);
+            gap: 0;
+        }
+        .stat {
+            padding: 2.5rem 2rem; text-align: center;
+            border-right: 1px solid rgba(1,2,3,0.1);
+        }
+        .stat:last-child { border-right: none; }
+        .stat-label {
+            font-size: 0.6875rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: rgba(1,2,3,0.45); margin-bottom: 0.5rem;
+        }
+        .stat-value {
+            font-family: var(--font-serif);
+            font-size: 2.25rem; font-weight: 400;
+            color: var(--text-primary); line-height: 1;
+        }
+        .stat-sub {
+            font-size: 0.8125rem; color: rgba(1,2,3,0.45); margin-top: 0.35rem;
+        }
+
+        /* ─── SHARED LAYOUT ─── */
+        .wrap { max-width: 1400px; margin: 0 auto; padding: 0 2.5rem; }
+        .section-eyebrow {
+            font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            color: var(--text-secondary); margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 400; line-height: 1.15; margin-bottom: 1.25rem;
+        }
+        .section-title em { font-style: italic; }
+        .section-intro {
+            font-size: 1.0625rem; font-weight: 300;
+            color: var(--text-secondary); max-width: 560px;
+            line-height: 1.75; margin-bottom: 4rem;
+        }
+
+        /* ─── TABS ─── */
+        .tabs-section { padding: 7.5rem 0 6rem; }
+        .tabs-head-wrap {
+            padding: 0 0 3rem 2.5rem; max-width: 1400px; margin: 0 auto;
+        }
+        .tab-nav {
+            display: flex; overflow-x: auto; scrollbar-width: none;
+            border-bottom: 1px solid var(--border-light);
+            padding: 0 2.5rem;
+            max-width: 1400px; margin: 0 auto;
+        }
+        .tab-nav::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            flex-shrink: 0;
+            font-family: var(--font-sans); font-size: 0.875rem;
+            font-weight: 400; color: var(--text-secondary);
+            padding: 1.1rem 1.75rem; border: none; background: none;
+            cursor: pointer; border-bottom: 2px solid transparent;
+            margin-bottom: -1px; transition: all 0.25s var(--ease);
+            letter-spacing: 0.01em; white-space: nowrap;
+        }
+        .tab-btn:hover { color: var(--text-primary); }
+        .tab-btn.active { color: var(--text-primary); font-weight: 500; border-bottom-color: var(--accent); }
+
+        .tab-pane { display: none; }
+        .tab-pane.active {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+            padding: 4rem 2.5rem 0; max-width: 1400px; margin: 0 auto;
+        }
+        .col-head {
+            display: flex; align-items: center; gap: 0.875rem;
+            padding-bottom: 1.5rem; margin-bottom: 2.25rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .col-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+        .dot-alti { background: var(--accent); }
+        .dot-rock { background: var(--text-secondary); }
+        .col-name { font-family: var(--font-serif); font-size: 1.3125rem; font-weight: 400; }
+        .col-aum { font-size: 0.8125rem; color: var(--text-secondary); margin-left: auto; }
+
+        .compare-row { padding: 1.25rem 0; border-bottom: 1px solid var(--border-light); }
+        .row-label {
+            font-size: 0.6875rem; font-weight: 600;
+            letter-spacing: 0.09em; text-transform: uppercase;
+            color: var(--text-secondary); margin-bottom: 0.5rem;
+        }
+        .row-val {
+            font-size: 0.9375rem; font-weight: 300; line-height: 1.6;
+            color: var(--text-primary);
+        }
+        .row-val.win { padding-left: 1rem; border-left: 3px solid var(--accent); }
+        .row-val.muted { color: var(--text-secondary); }
+        .tag {
+            display: inline-flex; align-items: center;
+            margin-top: 0.65rem; padding: 0.25rem 0.7rem;
+            border-radius: 100px; font-size: 0.6875rem;
+            font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+        }
+        .tag-win { background: var(--accent-light); color: #007a6f; }
+        .tag-neutral { background: var(--bg-light); color: var(--text-secondary); }
+        .tag-rock { background: #f0f0f0; color: #535353; }
+
+        /* ─── ADVANTAGES ─── */
+        .advantages-section {
+            background: var(--bg-dark); padding: 8rem 2.5rem;
+        }
+        .adv-header { max-width: 1400px; margin: 0 auto 4rem; }
+        .adv-header .section-eyebrow { color: rgba(255,255,255,0.35); }
+        .adv-header .section-title { color: #fff; }
+        .adv-header .section-title em { color: var(--accent); }
+        .adv-grid {
+            display: grid; grid-template-columns: repeat(2,1fr);
+            gap: 1.25rem; max-width: 1400px; margin: 0 auto;
+        }
+        .adv-card {
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 3px; padding: 2.5rem;
+            position: relative; overflow: hidden;
+            transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+            cursor: default;
+        }
+        .adv-card::after {
+            content: ''; position: absolute;
+            left: 0; top: 0; width: 3px; height: 0;
+            background: var(--accent);
+            transition: height 0.4s var(--ease);
+        }
+        .adv-card:hover { background: rgba(255,255,255,0.065); border-color: rgba(255,255,255,0.13); }
+        .adv-card:hover::after { height: 100%; }
+        .adv-num {
+            font-family: var(--font-serif); font-size: 3.5rem; font-weight: 400;
+            color: rgba(0,240,219,0.15); line-height: 1; margin-bottom: 1.5rem;
+        }
+        .adv-title {
+            font-family: var(--font-serif); font-size: 1.3125rem;
+            font-weight: 400; color: #fff; line-height: 1.35; margin-bottom: 1rem;
+        }
+        .adv-body {
+            font-size: 0.9375rem; font-weight: 300;
+            color: rgba(255,255,255,0.5); line-height: 1.75;
+        }
+        .adv-tag {
+            display: inline-block; margin-top: 1.5rem;
+            padding: 0.3rem 0.85rem; border-radius: 100px;
+            border: 1px solid rgba(0,240,219,0.25);
+            font-size: 0.6875rem; font-weight: 600;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        /* ─── MATRIX ─── */
+        .matrix-section { padding: 8rem 2.5rem; background: var(--bg-white); }
+        .matrix-wrap { overflow-x: auto; margin-top: 4rem; }
+        .matrix {
+            width: 100%; border-collapse: collapse; font-size: 0.9375rem;
+        }
+        .matrix th {
+            padding: 1.1rem 1.5rem; text-align: left;
+            font-size: 0.6875rem; font-weight: 600;
+            letter-spacing: 0.09em; text-transform: uppercase;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+        .matrix th.h-alti {
+            color: var(--text-primary);
+            background: var(--accent-light);
+            border-bottom-color: var(--accent);
+        }
+        .matrix td {
+            padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border-light);
+            font-weight: 300; vertical-align: top; line-height: 1.5;
+        }
+        .matrix td.c-alti { background: rgba(218,241,238,0.18); }
+        .matrix tr:hover td { background: var(--bg-light); }
+        .matrix tr:hover td.c-alti { background: var(--accent-light); }
+        .matrix td.c-dim { font-weight: 500; white-space: nowrap; }
+        .win-dot {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            font-weight: 400; color: var(--text-primary);
+        }
+        .win-dot::before {
+            content: ''; width: 6px; height: 6px; border-radius: 50%;
+            background: var(--accent); flex-shrink: 0;
+        }
+
+        /* ─── HONEST ─── */
+        .honest-section { padding: 8rem 2.5rem; background: var(--bg-light); }
+        .honest-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 2.5rem; max-width: 1400px; margin: 4rem auto 0;
+        }
+        .honest-col { background: #fff; border-radius: 3px; overflow: hidden; }
+        .hcol-head {
+            padding: 1.75rem 2.25rem;
+            display: flex; align-items: flex-start; flex-direction: column; gap: 0.3rem;
+        }
+        .hcol-head-alti { background: var(--accent); }
+        .hcol-head-rock { background: var(--bg-dark); }
+        .hcol-name {
+            font-family: var(--font-serif); font-size: 1.2rem; font-weight: 400;
+        }
+        .hcol-head-alti .hcol-name { color: var(--text-primary); }
+        .hcol-head-rock .hcol-name { color: #fff; }
+        .hcol-sub { font-size: 0.8125rem; }
+        .hcol-head-alti .hcol-sub { color: rgba(1,2,3,0.5); }
+        .hcol-head-rock .hcol-sub { color: rgba(255,255,255,0.45); }
+        .hitem {
+            padding: 1.25rem 2.25rem; border-bottom: 1px solid var(--border-light);
+            display: flex; align-items: flex-start; gap: 0.875rem;
+            font-size: 0.9375rem; font-weight: 300; line-height: 1.6;
+        }
+        .hitem:last-child { border-bottom: none; }
+        .hicon { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; }
+        .hicon-win { color: var(--accent); }
+        .hicon-neutral { color: #ccc; }
+
+        /* ─── DECISION ─── */
+        .decision-section { padding: 8rem 2.5rem; }
+        .decision-grid {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 1.25rem; max-width: 1400px; margin: 4rem auto 0;
+        }
+        .dcard {
+            border: 1px solid var(--border-light); border-radius: 3px;
+            padding: 2.25rem; cursor: pointer;
+            transition: all 0.25s var(--ease); position: relative;
+        }
+        .dcard:hover { border-color: rgba(0,240,219,0.5); }
+        .dcard.sel { border-color: var(--accent); background: var(--accent-light); }
+        .dcheck {
+            position: absolute; top: 1.25rem; right: 1.25rem;
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0.4);
+            transition: all 0.25s var(--ease);
+        }
+        .dcard.sel .dcheck { opacity: 1; transform: scale(1); }
+        .dq {
+            font-family: var(--font-serif); font-size: 1.0625rem;
+            font-weight: 400; line-height: 1.45; margin-bottom: 1rem; padding-right: 2rem;
+        }
+        .dans {
+            font-size: 0.875rem; font-weight: 300;
+            color: var(--text-secondary); line-height: 1.65;
+            display: none;
+        }
+        .dcard.sel .dans { display: block; color: var(--text-primary); }
+
+        .dresult {
+            max-width: 1400px; margin: 2.5rem auto 0; padding: 2.5rem 3rem;
+            background: var(--bg-dark); border-radius: 3px;
+            display: none; align-items: center; justify-content: space-between; gap: 2rem;
+        }
+        .dresult.on { display: flex; }
+        .dresult-text {
+            font-family: var(--font-serif); font-size: 1.625rem;
+            font-weight: 400; color: #fff; line-height: 1.25;
+        }
+        .dresult-text em { color: var(--accent); font-style: italic; }
+        .dresult-sub { font-size: 0.9375rem; color: rgba(255,255,255,0.45); margin-top: 0.5rem; }
+
+        /* ─── CTA ─── */
+        .cta {
+            background: var(--bg-dark); padding: 10rem 2.5rem;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .cta::before {
+            content: ''; position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%,-50%);
+            width: 900px; height: 900px;
+            background: radial-gradient(circle, rgba(0,240,219,0.055) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .cta-eyebrow {
+            font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 2rem;
+        }
+        .cta-headline {
+            font-family: var(--font-serif);
+            font-size: clamp(2.75rem, 6vw, 5.5rem);
+            font-weight: 400; color: #fff; line-height: 1.05; margin-bottom: 2rem;
+        }
+        .cta-headline em { font-style: italic; color: var(--accent); }
+        .cta-sub {
+            font-size: 1.0625rem; color: rgba(255,255,255,0.45);
+            max-width: 440px; margin: 0 auto 3.5rem; line-height: 1.75;
+        }
+        .btn-row { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .btn-p {
+            display: inline-flex; align-items: center; gap: 0.65rem;
+            padding: 0.9rem 2.25rem; background: var(--accent);
+            color: var(--text-primary); border: none; border-radius: 100px;
+            font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500;
+            cursor: pointer; text-decoration: none;
+            transition: background 0.25s var(--ease), transform 0.2s var(--ease);
+        }
+        .btn-p:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-p svg { transition: transform 0.2s ease; }
+        .btn-p:hover svg { transform: translateX(3px); }
+        .btn-s {
+            display: inline-flex; align-items: center; gap: 0.65rem;
+            padding: 0.9rem 2.25rem; background: transparent;
+            color: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.18); border-radius: 100px;
+            font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 400;
+            cursor: pointer; text-decoration: none;
+            transition: all 0.25s var(--ease);
+        }
+        .btn-s:hover { border-color: rgba(255,255,255,0.45); color: #fff; }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            padding: 2.5rem; display: flex; align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-light);
+        }
+        .footer-logo { font-family: var(--font-serif); font-size: 0.9375rem; }
+        .footer-note { font-size: 0.75rem; color: var(--text-soft); }
+
+        /* ─── FADE ANIMATIONS ─── */
+        .fu { opacity: 0; transform: translateY(22px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+        .fu.in { opacity: 1; transform: none; }
+        .fu-d1 { transition-delay: 0.08s; }
+        .fu-d2 { transition-delay: 0.16s; }
+        .fu-d3 { transition-delay: 0.24s; }
+        .fu-d4 { transition-delay: 0.32s; }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <div class="nav-logo">AlTi <span>Tiedemann</span></div>
+    <div class="nav-badge">Competitive Brief · Confidential</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-vs">
+        <div class="hero-vs-label active">AlTi Tiedemann</div>
+        <div class="hero-vs-sep"></div>
+        <div class="hero-vs-label">Rockefeller Capital</div>
+    </div>
+    <div class="hero-eyebrow">Head-to-Head · The Independent Choice</div>
+    <h1 class="hero-headline">Performance<br>is the engine.<br><em>Purpose</em> is the<br>direction.</h1>
+    <p class="hero-sub">A clear-eyed comparison of two leading wealth managers — and why the distinction matters for the families we serve.</p>
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        Explore the comparison
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stat">
+        <div class="stat-label">AlTi AUM / AUA</div>
+        <div class="stat-value">$97B</div>
+        <div class="stat-sub">As of Q3 2025</div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">Invested Alongside Clients</div>
+        <div class="stat-value">$500M+</div>
+        <div class="stat-sub">Skin in the game</div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">Impact Strategies</div>
+        <div class="stat-value">$5B</div>
+        <div class="stat-sub">Committed capital</div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">Global Offices</div>
+        <div class="stat-value">19</div>
+        <div class="stat-sub">US · Europe · Asia</div>
+    </div>
+</div>
+
+<!-- TABS -->
+<section class="tabs-section">
+    <div class="tabs-head-wrap">
+        <div class="section-eyebrow fu">Side by Side</div>
+        <h2 class="section-title fu fu-d1">Two firms.<br><em>Very different answers.</em></h2>
+        <p class="section-intro fu fu-d2">The most important questions in wealth management aren't about returns. They're about what wealth is <em>for</em>.</p>
+    </div>
+    <div class="tab-nav">
+        <button class="tab-btn active" data-tab="investment">Investment Platform</button>
+        <button class="tab-btn" data-tab="global">Global Reach</button>
+        <button class="tab-btn" data-tab="experience">Client Experience</button>
+        <button class="tab-btn" data-tab="independence">Independence</button>
+        <button class="tab-btn" data-tab="impact">Impact & Values</button>
+    </div>
+
+    <!-- Investment Platform -->
+    <div class="tab-pane active" id="tab-investment">
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-alti"></div>
+                <div class="col-name">AlTi Tiedemann</div>
+                <div class="col-aum">~$97B AUM/AUA</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Alternatives</div>
+                <div class="row-val win">Proprietary manager via TIG Advisors — not manager selection. Genuine ownership of the strategy and returns.</div>
+                <span class="tag tag-win">Distinct Advantage</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Private Markets</div>
+                <div class="row-val win">Exclusive JV with Allianz X. Co-investment access alongside Allianz's balance sheet. Unprecedented for an independent MFO at this scale.</div>
+                <span class="tag tag-win">Distinct Advantage</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Portfolio Construction</div>
+                <div class="row-val">Endowment-style. Alternatives average ~20% of client portfolios. Designed for long-horizon investors who can manage illiquidity.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Investment Team</div>
+                <div class="row-val">50+ investment specialists globally. Multi-asset, multi-geography, with direct access to senior leaders.</div>
+            </div>
+        </div>
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-rock"></div>
+                <div class="col-name">Rockefeller Capital</div>
+                <div class="col-aum">$187B AUM</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Alternatives</div>
+                <div class="row-val muted">Advisory and manager-selection model. Access to alternatives via third-party relationships. No proprietary manager or product.</div>
+                <span class="tag tag-neutral">Manager Selection Only</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Private Markets</div>
+                <div class="row-val muted">Standard institutional access. No equivalent to the Allianz co-investment JV. Relies on external fund relationships.</div>
+                <span class="tag tag-neutral">Standard Access</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Investment Banking</div>
+                <div class="row-val win" style="border-left-color:#bbb;">Integrated IB arm for M&A advisory, family business liquidity events, and succession transactions. A genuine differentiator AlTi lacks at scale.</div>
+                <span class="tag tag-rock">Rockefeller Advantage</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Scale</div>
+                <div class="row-val">$187B provides greater negotiating leverage with fund managers and broader deal flow access.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Reach -->
+    <div class="tab-pane" id="tab-global">
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-alti"></div>
+                <div class="col-name">AlTi Tiedemann</div>
+                <div class="col-aum">19 offices · 3 continents</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Current Footprint</div>
+                <div class="row-val win">US, UK, and Germany. Singapore via AL Wealth Partners. 19 offices across three continents. Operational today — not a roadmap.</div>
+                <span class="tag tag-win">Operational Now</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Cross-Border Service</div>
+                <div class="row-val win">"90% of clients are served by more than one office." Built for families with multi-jurisdiction complexity from the ground up.</div>
+                <span class="tag tag-win">Distinct Advantage</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">European Depth</div>
+                <div class="row-val">Kontora (Germany) brings deep UHNW family office expertise. Alvarium (UK) provides decades of European family relationships.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Model</div>
+                <div class="row-val">"Global fluency, local touch." Owned offices with local expertise — not partnerships or referral networks.</div>
+            </div>
+        </div>
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-rock"></div>
+                <div class="col-name">Rockefeller Capital</div>
+                <div class="col-aum">Primarily US-based</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Current Footprint</div>
+                <div class="row-val muted">US-headquartered with US offices. International expansion is announced and in progress — but AlTi has the infrastructure today that Rockefeller is working toward.</div>
+                <span class="tag tag-neutral">In Progress</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Cross-Border Service</div>
+                <div class="row-val muted">Limited current infrastructure for multi-jurisdiction families. Partnership approach rather than owned offices in most markets.</div>
+                <span class="tag tag-neutral">Early Stage</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">US Brand Dominance</div>
+                <div class="row-val">"Rockefeller" carries near-unmatched prestige in the US domestic market. Pulls advisors and clients by name. A genuine competitive advantage where it matters.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Expansion Model</div>
+                <div class="row-val">Partnership-based international growth. Capital-light but potentially less integrated than AlTi's acquisition-led approach.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Experience -->
+    <div class="tab-pane" id="tab-experience">
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-alti"></div>
+                <div class="col-name">AlTi Tiedemann</div>
+                <div class="col-aum">~$50M–$500M client range</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Service Model</div>
+                <div class="row-val win">Bespoke team assembly for every client. No pre-set structures. Direct access to senior leadership. Limited new client intake annually to protect quality.</div>
+                <span class="tag tag-win">True Customisation</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Family Systems</div>
+                <div class="row-val win">Dedicated professionals in family governance, generational transition, and wealth psychology — inside the firm, not outsourced. Because the hardest questions about wealth aren't on a spreadsheet.</div>
+                <span class="tag tag-win">Distinct Advantage</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Entry Point</div>
+                <div class="row-val">$25M–$50M minimum. Average client ~$60M. The sweet spot between too sophisticated for a standard RIA and not yet large enough to justify a single-family office.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Retention</div>
+                <div class="row-val">"Our first client is still a client." 97% retention rate (pre-merger Tiedemann). Relationship longevity is the product.</div>
+            </div>
+        </div>
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-rock"></div>
+                <div class="col-name">Rockefeller Capital</div>
+                <div class="col-aum">Several hundred clients</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Service Model</div>
+                <div class="row-val muted">Three-division structure: Global Family Office, Asset Management, Investment Banking. Comprehensive but more institutionally structured than a pure family office feel.</div>
+                <span class="tag tag-neutral">Structured Model</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Family Systems</div>
+                <div class="row-val muted">Not a stated core differentiator. Advisory model is focused on financial outcomes rather than family dynamics and governance.</div>
+                <span class="tag tag-neutral">Not a Core Offering</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Advisor Talent</div>
+                <div class="row-val">The "Rockefeller Effect" — brand pulls high-caliber advisors leaving wirehouses. Strong domestic talent pipeline that is genuinely difficult to replicate.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Legacy Signal</div>
+                <div class="row-val">Founded 2018 but trading on one of wealth management's most storied names. Trust shortcut with UHNW prospects that cannot be manufactured.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Independence -->
+    <div class="tab-pane" id="tab-independence">
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-alti"></div>
+                <div class="col-name">AlTi Tiedemann</div>
+                <div class="col-aum">Fiduciary · Independent</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Fiduciary Standard</div>
+                <div class="row-val win">Full fiduciary. Fee-based only (up to 0.85% AUM). No proprietary products pushed. No conflict-of-interest in the advisory relationship.</div>
+                <span class="tag tag-win">Pure Fiduciary</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Co-Investment</div>
+                <div class="row-val win">~$500M invested alongside clients. Alignment of interest is structural, not a talking point.</div>
+                <span class="tag tag-win">Skin in the Game</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Governance Transparency</div>
+                <div class="row-val">NASDAQ-listed (ALTI). Take-private in progress. "Very large families can see that we're listed and have a governance structure." Public accountability as a trust signal.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Ownership</div>
+                <div class="row-val">Strategic investment from Allianz X + Constellation Wealth Capital ($450M). Ownership transition underway via take-private process.</div>
+            </div>
+        </div>
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-rock"></div>
+                <div class="col-name">Rockefeller Capital</div>
+                <div class="col-aum">Private · PE-backed · $6.6B</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Fiduciary Standard</div>
+                <div class="row-val">Fiduciary. But PE backing (Viking Global) introduces return expectations that may not always align with ultra-long-term client thinking.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Social Proof</div>
+                <div class="row-val">Recapitalized with Mousse Partners (Chanel family) and Progeny 3. Dynastic family offices investing alongside the firm — a powerful form of UHNW trust signaling.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Valuation Signal</div>
+                <div class="row-val">$6.6B enterprise valuation vs. AlTi's ~$640M market cap. Significant gap reflects scale, brand premium, and investor confidence. A real credibility difference in client conversations.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Ownership</div>
+                <div class="row-val">Private, stable. Viking Global as primary backer. New dynastic family backers reinforce the long-term, generational narrative.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Impact -->
+    <div class="tab-pane" id="tab-impact">
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-alti"></div>
+                <div class="col-name">AlTi Tiedemann</div>
+                <div class="col-aum">$5B Impact · UN PRI</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Impact Commitment</div>
+                <div class="row-val win">$5B committed to impact strategies. Proprietary AlTi Global Social Progress Index. UN PRI Signatory since 2018. Integrated across the full platform.</div>
+                <span class="tag tag-win">Distinct Advantage</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Philosophy</div>
+                <div class="row-val win">"All capital has an impact." Values alignment as a lens on the entire portfolio — not a side offering or an ESG sleeve.</div>
+                <span class="tag tag-win">Fully Integrated</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Catalytic Capital</div>
+                <div class="row-val">CDFI investment platform. Catalytic strategies that can multiply impact 6–40x. Gender-lens investing. Community Development Finance.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Next-Gen Fit</div>
+                <div class="row-val win">61% of Millennial investors consider impact in every investment decision. AlTi's positioning is purpose-built for the generation inheriting the largest wealth transfer in history.</div>
+                <span class="tag tag-win">Purpose-Built for Next-Gen</span>
+            </div>
+        </div>
+        <div>
+            <div class="col-head">
+                <div class="col-dot dot-rock"></div>
+                <div class="col-name">Rockefeller Capital</div>
+                <div class="col-aum">Philanthropic Advisory</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Impact Commitment</div>
+                <div class="row-val muted">Philanthropic advisory services available. No proprietary impact vehicle or published social progress framework equivalent to AlTi's.</div>
+                <span class="tag tag-neutral">Advisory Only</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Philosophy</div>
+                <div class="row-val muted">The Rockefeller name carries genuine philanthropic heritage (Rockefeller Foundation). But Rockefeller Capital is a separate entity with a distinct — and more financially-focused — positioning.</div>
+                <span class="tag tag-neutral">Name Association Only</span>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">ESG Options</div>
+                <div class="row-val">ESG-oriented investment options available. Follows client demand rather than leading with values-aligned positioning as a core differentiator.</div>
+            </div>
+            <div class="compare-row">
+                <div class="row-label">Legacy Philanthropy</div>
+                <div class="row-val">Strong narrative for families aligned with the Rockefeller philanthropic tradition. Historical credibility in the space is genuine and cannot be dismissed.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="advantages-section">
+    <div class="adv-header">
+        <div class="section-eyebrow fu">Where AlTi Wins</div>
+        <h2 class="section-title fu fu-d1">Four reasons the<br>independent choice<br><em>compounds differently.</em></h2>
+    </div>
+    <div class="adv-grid">
+        <div class="adv-card fu">
+            <div class="adv-num">01</div>
+            <div class="adv-title">Proprietary alternatives. Not a catalogue.</div>
+            <div class="adv-body">TIG Advisors is an institutional alternatives manager owned by AlTi — not a third-party relationship or a curated menu. The Allianz X JV adds co-investment access alongside one of the world's largest balance sheets. No comparable independent firm at this scale has built this.</div>
+            <span class="adv-tag">Investment Platform</span>
+        </div>
+        <div class="adv-card fu fu-d1">
+            <div class="adv-num">02</div>
+            <div class="adv-title">Global today. Not in a roadmap.</div>
+            <div class="adv-body">19 offices across three continents. US, UK, Germany, Singapore. 90% of clients served by more than one office. For families whose lives span jurisdictions, this is operational infrastructure — not a future state. Built for borders. Not bound by them.</div>
+            <span class="adv-tag">Global Reach</span>
+        </div>
+        <div class="adv-card fu fu-d2">
+            <div class="adv-num">03</div>
+            <div class="adv-title">The full complexity of wealth. Not just capital.</div>
+            <div class="adv-body">Dedicated professionals in family governance, generational transition, and wealth psychology — inside the firm, not outsourced. Because the most important questions about wealth aren't on the Bloomberg terminal. And the advisors who can answer them are here.</div>
+            <span class="adv-tag">Client Experience</span>
+        </div>
+        <div class="adv-card fu fu-d3">
+            <div class="adv-num">04</div>
+            <div class="adv-title">Impact as a lens. Not a line item.</div>
+            <div class="adv-body">$5B in committed impact strategies. A proprietary Social Progress Index. CDFI and catalytic capital platforms. UN PRI signatory since 2018. For the rising generation inheriting the largest wealth transfer in history, aligning capital with values is not optional — it is the point.</div>
+            <span class="adv-tag">Values & Impact</span>
+        </div>
+    </div>
+</section>
+
+<!-- HONEST COMPARISON -->
+<section class="honest-section">
+    <div class="wrap">
+        <div class="section-eyebrow fu">The Full Picture</div>
+        <h2 class="section-title fu fu-d1">Honest. Unfiltered.<br><em>Because trust demands it.</em></h2>
+        <p class="section-intro fu fu-d2">A great advisor doesn't hide the comparison. They make it. Here it is.</p>
+    </div>
+    <div class="honest-grid">
+        <div class="honest-col fu">
+            <div class="hcol-head hcol-head-alti">
+                <div class="hcol-name">AlTi Tiedemann</div>
+                <div class="hcol-sub">Where we lead</div>
+            </div>
+            <ul class="honest-list">
+                <li class="hitem">
+                    <svg class="hicon hicon-win" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Proprietary alternatives via TIG Advisors — a genuine institutional manager, not a menu
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-win" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Allianz X JV — co-investment access alongside a global balance sheet
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-win" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Operating across 19 offices in three continents today
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-win" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    $5B in impact strategies, UN PRI signatory, proprietary Social Progress Index
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-win" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    In-house family governance, generational transition, and wealth psychology expertise
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-win" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    ~$500M co-invested alongside clients — structural alignment, not a talking point
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-win" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Purpose-built for next-gen UHNW and cross-border families
+                </li>
+            </ul>
+        </div>
+        <div class="honest-col fu fu-d1">
+            <div class="hcol-head hcol-head-rock">
+                <div class="hcol-name">Rockefeller Capital</div>
+                <div class="hcol-sub">Where they lead</div>
+            </div>
+            <ul class="honest-list">
+                <li class="hitem">
+                    <svg class="hicon hicon-neutral" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    "Rockefeller" brand prestige — one of the most recognised names in wealth globally
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-neutral" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    $187B AUM — greater scale for fee negotiation and deal flow access
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-neutral" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Integrated investment banking arm for family business M&A and liquidity events
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-neutral" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    $6.6B valuation — signals scale and institutional confidence to larger families
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-neutral" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Dynastic family backers (Mousse Partners = Chanel family) as trust signal
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-neutral" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    "Rockefeller Effect" — advisor recruitment pull in the US market is unmatched
+                </li>
+                <li class="hitem">
+                    <svg class="hicon hicon-neutral" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Dominant choice for large US-domestic families who prioritise prestige and scale
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- FULL MATRIX -->
+<section class="matrix-section">
+    <div class="wrap">
+        <div class="section-eyebrow fu">Complete Comparison</div>
+        <h2 class="section-title fu fu-d1">Every dimension.<br><em>Side by side.</em></h2>
+    </div>
+    <div class="wrap matrix-wrap">
+        <table class="matrix">
+            <thead>
+                <tr>
+                    <th style="width:18%">Dimension</th>
+                    <th class="h-alti" style="width:41%">● AlTi Tiedemann</th>
+                    <th style="width:41%">Rockefeller Capital</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="c-dim">AUM / AUA</td>
+                    <td class="c-alti">~$97B</td>
+                    <td>$187B — significant scale advantage</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Structure</td>
+                    <td class="c-alti">Exploring take-private; Allianz X + Constellation backed</td>
+                    <td>Private; PE-backed (Viking Global, Mousse Partners, Progeny 3)</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Alternatives</td>
+                    <td class="c-alti"><span class="win-dot">Proprietary via TIG Advisors + Allianz X JV</span></td>
+                    <td>Manager selection; third-party access only</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Global Footprint</td>
+                    <td class="c-alti"><span class="win-dot">US + UK + Germany + Singapore. 19 offices. Operational.</span></td>
+                    <td>Primarily US. International expansion planned, not yet built.</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Impact / ESG</td>
+                    <td class="c-alti"><span class="win-dot">$5B committed. Social Progress Index. UN PRI since 2018.</span></td>
+                    <td>Philanthropic advisory available. ESG options offered. Not a core differentiator.</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Investment Banking</td>
+                    <td class="c-alti">Limited at scale</td>
+                    <td>Integrated IB arm for family business M&A — genuine advantage</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Family Governance</td>
+                    <td class="c-alti"><span class="win-dot">Dedicated in-house expertise. Family systems. Next-gen education.</span></td>
+                    <td>Not a stated differentiator</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Brand Prestige</td>
+                    <td class="c-alti">Building. Strong among UHNW entrepreneurs and next-gen.</td>
+                    <td>"Rockefeller" — near-impossible to replicate. US market advantage.</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Co-Investment</td>
+                    <td class="c-alti"><span class="win-dot">~$500M invested alongside clients</span></td>
+                    <td>Not a stated differentiator</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Client Entry Point</td>
+                    <td class="c-alti">$25M–$50M minimum. Average client ~$60M invested.</td>
+                    <td>Higher effective minimums for full family office service</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Growth Mode</td>
+                    <td class="c-alti">Selective, culturally-aligned acquisitions</td>
+                    <td>Organic growth + strategic capital raises</td>
+                </tr>
+                <tr>
+                    <td class="c-dim">Key Risk</td>
+                    <td class="c-alti">Ownership transition complexity; integration of acquisitions</td>
+                    <td>Early-stage international execution; US-centric concentration risk</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- DECISION GUIDE -->
+<section class="decision-section">
+    <div class="wrap">
+        <div class="section-eyebrow fu">For the Right Client</div>
+        <h2 class="section-title fu fu-d1">The questions that<br><em>clarify the choice.</em></h2>
+        <p class="section-intro fu fu-d2">Select the questions that describe your client. The answer becomes clear.</p>
+    </div>
+    <div class="decision-grid" id="dGrid">
+        <div class="dcard" onclick="pick(this)">
+            <div class="dcheck"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><path d="M1 4L4 7L10 1" stroke="#010203" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="dq">Does your client's life or assets span more than one country?</div>
+            <div class="dans">AlTi has 19 offices across three continents — operational today. 90% of clients are served across more than one office. Rockefeller is still building its international infrastructure.</div>
+        </div>
+        <div class="dcard" onclick="pick(this)">
+            <div class="dcheck"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><path d="M1 4L4 7L10 1" stroke="#010203" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="dq">Is the next generation involved in — or inheriting — this wealth?</div>
+            <div class="dans">AlTi has dedicated professionals in family governance, rising-gen education, and wealth transition. Purpose-driven positioning directly speaks to Millennial and Gen X inheritors.</div>
+        </div>
+        <div class="dcard" onclick="pick(this)">
+            <div class="dcheck"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><path d="M1 4L4 7L10 1" stroke="#010203" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="dq">Does the client want meaningful alternatives exposure — not just manager selection?</div>
+            <div class="dans">TIG Advisors is an institutional manager owned by AlTi. Add the Allianz X JV for private markets co-investment alongside a global balance sheet. Proprietary capability — not a catalogue.</div>
+        </div>
+        <div class="dcard" onclick="pick(this)">
+            <div class="dcheck"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><path d="M1 4L4 7L10 1" stroke="#010203" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="dq">Does impact, ESG, or values-aligned investing matter to this client?</div>
+            <div class="dans">$5B in committed impact strategies. A proprietary Social Progress Index. UN PRI signatory since 2018. AlTi integrates values across the entire portfolio — not as a side option or an ESG sleeve.</div>
+        </div>
+        <div class="dcard" onclick="pick(this)">
+            <div class="dcheck"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><path d="M1 4L4 7L10 1" stroke="#010203" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="dq">Is this wealth $50M–$500M and underserved by the choices on either side?</div>
+            <div class="dans">AlTi is designed for this range — too sophisticated for a standard RIA, not yet large enough to justify a single-family office. The sweet spot is exactly where AlTi operates.</div>
+        </div>
+        <div class="dcard" onclick="pick(this)">
+            <div class="dcheck"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><path d="M1 4L4 7L10 1" stroke="#010203" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="dq">Has this client left — or been disappointed by — a large bank or wirehouse?</div>
+            <div class="dans">AlTi was founded to address exactly this: "an institutional failure on behalf of families — embedded conflict, turnover of key people, inflexibility of service model." The origin story is the pitch.</div>
+        </div>
+    </div>
+    <div class="dresult" id="dResult">
+        <div>
+            <div class="dresult-text">This client belongs<br>at <em>AlTi Tiedemann.</em></div>
+            <div class="dresult-sub">Built on trust, not transactions. Thinking in decades, not quarters.</div>
+        </div>
+        <a href="#" class="btn-p" style="flex-shrink:0;">
+            Start the conversation
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5H12.5M12.5 7.5L8.5 3.5M12.5 7.5L8.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="cta-eyebrow">AlTi Tiedemann Global</div>
+    <h2 class="cta-headline">Make wealth<br><em>worth more.</em></h2>
+    <p class="cta-sub">Performance is the engine. Your purpose the direction. Let's find out where yours points.</p>
+    <div class="btn-row">
+        <a href="#" class="btn-p">
+            Start the conversation
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5H12.5M12.5 7.5L8.5 3.5M12.5 7.5L8.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" class="btn-s">Download this brief</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-logo">AlTi Tiedemann Global</div>
+    <div class="footer-note">For informational and sales purposes only · Data as of Q3 2025</div>
+</footer>
+
+<script>
+    // Sticky nav
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    // Scroll fade-up
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) setTimeout(() => e.target.classList.add('in'), i * 70);
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+    // Decision cards
+    function pick(card) {
+        card.classList.toggle('sel');
+        const count = document.querySelectorAll('.dcard.sel').length;
+        document.getElementById('dResult').classList.toggle('on', count >= 2);
+    }
+</script>
+</body>
+</html>
